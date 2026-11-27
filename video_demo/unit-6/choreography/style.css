@@ -1,0 +1,518 @@
+
+/* WDD 331R - Unit 6
+   Animation Choreography and Custom Easing */
+
+:root {
+  --background: #f7f5ff;
+  --surface: #ffffff;
+  --text: #29243d;
+  --muted: #625d73;
+  --purple: #6650a4;
+  --purple-dark: #47327f;
+  --purple-light: #eee9ff;
+  --border: #ded7f0;
+
+  --enter-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --exit-easing: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+.site-header {
+  background: var(--purple-light);
+  padding: 45px 20px;
+  text-align: center;
+  border-bottom: 4px solid var(--purple);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--purple-dark);
+  font-weight: bold;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+.intro {
+  max-width: 650px;
+  margin: 15px auto;
+}
+
+main {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  background: var(--surface);
+  padding: 30px;
+  margin-bottom: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgb(40 25 80 / 0.06);
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: var(--purple-dark);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+button,
+select {
+  padding: 11px 16px;
+  border: 2px solid var(--purple);
+  border-radius: 9px;
+  font: inherit;
+}
+
+button {
+  background: var(--purple);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: var(--purple-dark);
+}
+
+button.secondary {
+  background: white;
+  color: var(--purple-dark);
+}
+
+select {
+  background: white;
+  color: var(--text);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: bold;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--purple);
+  width: 18px;
+  height: 18px;
+}
+
+/* EXPANDABLE CODE EXAMPLES */
+
+.code-details {
+  margin-top: 25px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.code-details summary {
+  padding: 15px 18px;
+  background: var(--purple-light);
+  color: var(--purple-dark);
+  font-weight: bold;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.code-details summary:hover {
+  background: #e2dafb;
+}
+
+.code-details[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.code-details pre {
+  margin: 18px;
+}
+
+.code-details p {
+  margin: 12px 18px;
+}
+
+/* CODE DISPLAY */
+
+pre {
+  background: #29243d;
+  color: #f5f2ff;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+code {
+  font-family: Consolas, Monaco, monospace;
+}
+
+/* DEMO 1: STAGGERED CARDS */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+  --selected-easing: var(--enter-easing);
+  --duration: 400ms;
+  --stagger-step: 60ms;
+}
+
+.demo-card {
+  padding: 24px;
+  border-radius: 13px;
+  background: var(--purple-light);
+  border: 1px solid var(--border);
+
+  /* Each card starts a little later. */
+  animation: slide-up var(--duration)
+    var(--selected-easing) both;
+
+  animation-delay:
+    calc(var(--index, 0) * var(--stagger-step));
+}
+
+.demo-card h3 {
+  margin: 8px 0;
+  color: var(--purple-dark);
+}
+
+.demo-card p {
+  margin: 0;
+}
+
+.card-number {
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: var(--purple);
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-grid.no-stagger {
+  --stagger-step: 0ms;
+}
+
+.card-grid.slow-motion {
+  --duration: 1600ms;
+  --stagger-step: 240ms;
+}
+
+.card-grid.slow-motion.no-stagger {
+  --stagger-step: 0ms;
+}
+
+/* Fast start and smooth stop. */
+.card-grid.easing-enter {
+  --selected-easing: var(--enter-easing);
+}
+
+/* Overshoots slightly, like a spring. */
+.card-grid.easing-spring {
+  --selected-easing: var(--spring-easing);
+}
+
+/* Starts slowly and speeds up. */
+.card-grid.easing-exit {
+  --selected-easing: var(--exit-easing);
+}
+
+.card-grid.easing-ease {
+  --selected-easing: ease-out;
+}
+
+/* DEMO 2: FILL MODE */
+
+.fill-stage {
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f1fc;
+  border: 1px dashed var(--purple);
+  border-radius: 12px;
+}
+
+.fill-card {
+  padding: 20px 30px;
+  border-radius: 10px;
+  background: var(--purple);
+  color: white;
+  font-weight: bold;
+
+  animation: fill-entrance 700ms ease-out both;
+  animation-delay: 1500ms;
+}
+
+@keyframes fill-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* DEMO 3: CUSTOM EASING */
+
+.easing-comparison {
+  display: grid;
+  gap: 28px;
+  margin-top: 25px;
+}
+
+.easing-lane {
+  display: grid;
+  gap: 8px;
+}
+
+.easing-lane code {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.track {
+  height: 60px;
+  padding: 8px;
+  background: #eee9ff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.moving-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  background: var(--purple);
+}
+
+.easing-comparison.playing .moving-box {
+  animation: move-across 1800ms both;
+}
+
+.easing-comparison.playing .considered {
+  animation-timing-function: var(--enter-easing);
+}
+
+.easing-comparison.playing .spring {
+  animation-timing-function: var(--spring-easing);
+}
+
+.easing-comparison.playing .swift {
+  animation-timing-function: var(--exit-easing);
+}
+
+@keyframes move-across {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(min(70vw, 450px));
+  }
+}
+
+/* DEMO 4: SKELETON CROSSFADE */
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.skeleton-wrapper {
+  display: grid;
+  min-height: 170px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.skeleton,
+.loaded-content {
+  grid-area: 1 / 1;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.skeleton {
+  background: #ece8f5;
+}
+
+.skeleton-line {
+  height: 15px;
+  margin-bottom: 15px;
+  background: #d0c8e3;
+  border-radius: 5px;
+}
+
+.skeleton-line.short {
+  width: 55%;
+  height: 23px;
+}
+
+.loaded-content {
+  background: var(--purple-light);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loaded-content h3 {
+  color: var(--purple-dark);
+}
+
+@keyframes skeleton-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skeleton-grid.is-loaded .skeleton {
+  animation: skeleton-out 300ms ease-in forwards;
+  animation-delay:
+    calc(var(--index, 0) * 80ms);
+}
+
+.skeleton-grid.is-loaded .loaded-content {
+  visibility: visible;
+  animation: content-in 400ms ease-out both;
+  animation-delay:
+    calc(var(--index, 0) * 80ms + 150ms);
+}
+
+.skeleton-grid:not(.is-loaded) .loaded-content {
+  pointer-events: none;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--purple-light);
+  color: var(--purple-dark);
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 750px) {
+  .card-grid,
+  .skeleton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .card-grid,
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-card,
+  .fill-card,
+  .moving-box,
+  .skeleton,
+  .loaded-content {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .demo-card,
+  .fill-card {
+    opacity: 1 !important;
+  }
+
+  .skeleton-grid.is-loaded .skeleton {
+    opacity: 0;
+  }
+
+  .skeleton-grid.is-loaded .loaded-content {
+    opacity: 1;
+    visibility: visible;
+  }
+}
