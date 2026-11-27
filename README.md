@@ -20,6 +20,7 @@ This repository is my portfolio for WDD 331R: Advanced CSS. Each week, I add new
 - [Unit 4 - Container Queries](unit-4/advanced/container-demo.html)
 - [Unit 4 - Sticky Positioning](unit-4/advanced/sticky-demo.html)
 - Unit 5 - Typography Tokens and Web Fonts (Portfolio Update)
+- [Unit 6 - Meaningful Motion](unit-6/motion/index.html)
 - [Resume](resume.html)
 - [Contact Form](contact.html)
 
@@ -167,6 +168,54 @@ My audit results:
 
 This cleanup helped reduce unnecessary variables and made my token files easier to read and maintain.
 
+## Unit 6 - Meaningful Motion
+
+For Unit 6, I created an Activity Dashboard to practice CSS transitions, keyframe animations, and reduced-motion support.
+
+The page is located in `unit-6/motion/index.html`, and the styles are in `unit-6/motion/motion.css`.
+
+### Transitions
+
+I added hover and focus effects to the navigation links, buttons, and cards.
+
+- Navigation links change color when hovered or focused.
+- The Contact button changes its background and moves slightly.
+- The primary button has a stronger hover effect than the secondary and ghost buttons.
+- Cards lift slightly when hovered.
+- Card links move a little to the right.
+- I used specific transition properties instead of `transition: all`.
+- I used different timings for entering and leaving hover states.
+
+### Keyframe Animation
+
+I added a small pulse animation to the green Live badge.
+
+I used `@keyframes` with `opacity` and `transform` to make the badge pulse without being too distracting.
+
+The animation runs continuously using `infinite` and reverses smoothly using `alternate`.
+
+### Animation Choreography and Custom Easing
+
+For my Unit 6 choose topic, I applied animation choreography and custom easing to the dashboard.
+
+I used a custom `cubic-bezier()` curve for the Live badge instead of regular `ease-in-out`.
+
+I also added a staggered entrance animation to the six cards using `animation-delay` and `:nth-child()`.
+
+Each card appears 80 milliseconds after the previous card. This makes the cards appear one after another instead of all at the same time.
+
+### Reduced-Motion Support
+
+I used `@media (prefers-reduced-motion: no-preference)` so animations and transitions only run when the user has not requested reduced motion.
+
+For users who prefer reduced motion, the Live badge stays visible with a green border instead of continuously pulsing.
+
+The cards also appear immediately without the entrance animation.
+
+I tested this in Chrome DevTools using the Rendering panel. When I selected `prefers-reduced-motion: reduce`, the Live badge stopped pulsing and the card animations were removed.
+
+This assignment helped me understand that animations should have a purpose and should not make a website harder to use.
+
 ## Testing
 
 I tested the resume and contact pages in my local development environment.
@@ -175,7 +224,11 @@ For the resume, I used Chrome's print preview to check the layout. I adjusted th
 
 For the contact form, I checked the layout, input fields, labels, checkbox, and textarea styling.
 
-The resume and contact pages are linked from my portfolio homepage.
+For the Unit 6 Activity Dashboard, I tested the hover effects on the navigation links, buttons, and cards. I also checked the Live badge animation and the staggered card entrance.
+
+I used Chrome DevTools to test reduced-motion support and confirmed that the animations stop when reduced motion is enabled.
+
+The resume, contact page, and Activity Dashboard are linked from my portfolio homepage.
 
 ## Technologies Used
 
@@ -189,5 +242,10 @@ The resume and contact pages are linked from my portfolio homepage.
 - Container Queries
 - Responsive Typography
 - CSS Print Stylesheets
+- CSS Transitions
+- CSS Keyframe Animations
+- Custom Cubic-Bezier Easing
+- CSS Animation Delays
+- Prefers-Reduced-Motion
 - Lightning CSS
 - Git and GitHub
