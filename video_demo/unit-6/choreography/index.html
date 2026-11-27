@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animation Choreography | WDD 331R</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="../../index.html" class="back-link">
+      ← Back to Portfolio
+    </a>
+
+    <p class="eyebrow">WDD 331R | Unit 6 Teaching Demo</p>
+    <h1>Animation Choreography & Custom Easing</h1>
+    <p class="intro">
+      Learn how CSS controls animation timing, movement,
+      and loading transitions.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- DEMO 1: STAGGERED ANIMATION -->
+    <section class="panel">
+      <h2>1. Staggered Card Animation</h2>
+      <p>
+        A stagger makes elements appear one after another
+        instead of all at once.
+      </p>
+
+      <div class="controls">
+        <button id="replayButton" type="button">
+          Replay Animation
+        </button>
+
+        <label for="easingSelect">Easing:</label>
+        <select id="easingSelect">
+          <option value="enter">Considered Enter</option>
+          <option value="spring">Spring</option>
+          <option value="exit">Swift Exit</option>
+          <option value="ease">Normal Ease-Out</option>
+        </select>
+
+        <label class="check-label">
+          <input id="staggerToggle" type="checkbox" checked>
+          Use Stagger
+        </label>
+
+        <label class="check-label">
+          <input id="slowToggle" type="checkbox">
+          Slow Motion
+        </label>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="demo-card" style="--index: 0">
+          <span class="card-number">01</span>
+          <h3>Plan</h3>
+          <p>Start with a clear idea.</p>
+        </article>
+
+        <article class="demo-card" style="--index: 1">
+          <span class="card-number">02</span>
+          <h3>Design</h3>
+          <p>Create a simple layout.</p>
+        </article>
+
+        <article class="demo-card" style="--index: 2">
+          <span class="card-number">03</span>
+          <h3>Build</h3>
+          <p>Write the HTML and CSS.</p>
+        </article>
+
+        <article class="demo-card" style="--index: 3">
+          <span class="card-number">04</span>
+          <h3>Test</h3>
+          <p>Check how everything works.</p>
+        </article>
+
+        <article class="demo-card" style="--index: 4">
+          <span class="card-number">05</span>
+          <h3>Improve</h3>
+          <p>Make small improvements.</p>
+        </article>
+
+        <article class="demo-card" style="--index: 5">
+          <span class="card-number">06</span>
+          <h3>Share</h3>
+          <p>Show the finished project.</p>
+        </article>
+      </div>
+
+      <div class="controls">
+        <button id="addCardButton" type="button">
+          Add Seventh Card
+        </button>
+
+        <button id="resetCardsButton"
+                type="button"
+                class="secondary">
+          Reset to Six Cards
+        </button>
+      </div>
+
+      <details class="code-details">
+        <summary>Show CSS Code - Staggered Animation</summary>
+        <pre><code>.card-grid {
+  --duration: 400ms;
+  --stagger-step: 60ms;
+}
+
+.demo-card {
+  animation: slide-up var(--duration)
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  animation-delay:
+    calc(var(--index, 0) * var(--stagger-step));
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</code></pre>
+
+        <p>
+          Each card has an index. The index is multiplied
+          by 60ms to calculate its animation delay.
+        </p>
+
+        <pre><code>&lt;article class="demo-card" style="--index: 0"&gt;
+  First card
+&lt;/article&gt;
+
+&lt;article class="demo-card" style="--index: 1"&gt;
+  Second card
+&lt;/article&gt;</code></pre>
+      </details>
+    </section>
+
+    <!-- DEMO 2: ANIMATION FILL MODE -->
+    <section class="panel">
+      <h2>2. Animation Fill Mode</h2>
+      <p>
+        Fill mode controls how an element looks before
+        and after its animation.
+      </p>
+
+      <div class="controls">
+        <label for="fillSelect">Fill Mode:</label>
+
+        <select id="fillSelect">
+          <option value="both">both (recommended)</option>
+          <option value="none">none (shows the bug)</option>
+          <option value="backwards">backwards</option>
+        </select>
+
+        <button id="fillReplayButton" type="button">
+          Replay Comparison
+        </button>
+      </div>
+
+      <div class="fill-stage">
+        <div id="fillCard" class="fill-card">
+          Watch This Card
+        </div>
+      </div>
+
+      <p class="hint">
+        Watch what happens during the 1.5-second delay.
+      </p>
+
+      <details class="code-details">
+        <summary>Show CSS Code - Animation Fill Mode</summary>
+
+        <pre><code>.fill-card {
+  animation: fill-entrance 700ms ease-out both;
+  animation-delay: 1500ms;
+}
+
+@keyframes fill-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}</code></pre>
+
+        <p>
+          <strong>none:</strong> Does not apply the
+          keyframe styles during the delay.
+        </p>
+
+        <p>
+          <strong>backwards:</strong> Applies the starting
+          keyframe during the delay.
+        </p>
+
+        <p>
+          <strong>both:</strong> Applies the starting keyframe
+          during the delay and keeps the ending keyframe afterward.
+        </p>
+      </details>
+    </section>
+
+    <!-- DEMO 3: CUSTOM EASING -->
+    <section class="panel">
+      <h2>3. Custom Cubic-Bezier Easing</h2>
+      <p>
+        Easing controls how an animation changes speed.
+        Compare these three custom curves.
+      </p>
+
+      <button id="compareButton" type="button">
+        Replay Easing Comparison
+      </button>
+
+      <div class="easing-comparison" id="easingComparison">
+        <div class="easing-lane">
+          <strong>Considered Enter</strong>
+          <div class="track">
+            <div class="moving-box considered"></div>
+          </div>
+          <code>cubic-bezier(0.16, 1, 0.3, 1)</code>
+        </div>
+
+        <div class="easing-lane">
+          <strong>Spring</strong>
+          <div class="track">
+            <div class="moving-box spring"></div>
+          </div>
+          <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code>
+        </div>
+
+        <div class="easing-lane">
+          <strong>Swift Exit</strong>
+          <div class="track">
+            <div class="moving-box swift"></div>
+          </div>
+          <code>cubic-bezier(0.55, 0, 1, 0.45)</code>
+        </div>
+      </div>
+
+      <p class="hint">
+        Try experimenting with these curves at
+        <a href="https://cubic-bezier.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          cubic-bezier.com
+        </a>.
+      </p>
+
+      <details class="code-details">
+        <summary>Show CSS Code - Custom Easing</summary>
+
+        <pre><code>/* Fast start, smooth stop */
+.considered {
+  animation-timing-function:
+    cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Overshoots and settles */
+.spring {
+  animation-timing-function:
+    cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Starts slowly and accelerates */
+.swift {
+  animation-timing-function:
+    cubic-bezier(0.55, 0, 1, 0.45);
+}</code></pre>
+
+        <p>
+          The four numbers control two points on
+          the timing curve.
+        </p>
+      </details>
+    </section>
+
+    <!-- DEMO 4: SKELETON CROSSFADE -->
+    <section class="panel">
+      <h2>4. Skeleton-to-Content Crossfade</h2>
+
+      <p>
+        A skeleton is a placeholder shown while content
+        loads. When the content is ready, the skeleton
+        fades out and the content fades in.
+      </p>
+
+      <div class="controls">
+        <button id="loadButton" type="button">
+          Load Content
+        </button>
+
+        <button id="resetLoadButton"
+                type="button"
+                class="secondary">
+          Reset Loading Demo
+        </button>
+      </div>
+
+      <div class="skeleton-grid" id="skeletonGrid">
+        <div class="skeleton-wrapper" style="--index: 0">
+          <div class="skeleton" aria-hidden="true">
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+
+          <div class="loaded-content">
+            <h3>HTML</h3>
+            <p>Creates the structure of a webpage.</p>
+          </div>
+        </div>
+
+        <div class="skeleton-wrapper" style="--index: 1">
+          <div class="skeleton" aria-hidden="true">
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+
+          <div class="loaded-content">
+            <h3>CSS</h3>
+            <p>Controls layout, colors, and animation.</p>
+          </div>
+        </div>
+
+        <div class="skeleton-wrapper" style="--index: 2">
+          <div class="skeleton" aria-hidden="true">
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+
+          <div class="loaded-content">
+            <h3>JavaScript</h3>
+            <p>Adds interaction to the page.</p>
+          </div>
+        </div>
+      </div>
+
+      <p id="loadingStatus" class="hint"
+         role="status" aria-live="polite">
+        Showing loading placeholders.
+      </p>
+
+      <details class="code-details">
+        <summary>Show CSS Code - Skeleton Crossfade</summary>
+
+        <pre><code>.skeleton-wrapper {
+  display: grid;
+}
+
+.skeleton,
+.loaded-content {
+  grid-area: 1 / 1;
+}
+
+@keyframes skeleton-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skeleton-grid.is-loaded .skeleton {
+  animation: skeleton-out 300ms ease-in forwards;
+  animation-delay:
+    calc(var(--index, 0) * 80ms);
+}
+
+.skeleton-grid.is-loaded .loaded-content {
+  animation: content-in 400ms ease-out both;
+  animation-delay:
+    calc(var(--index, 0) * 80ms + 150ms);
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- DEMO 5: REDUCED MOTION -->
+    <section class="panel">
+      <h2>5. Reduced Motion and Accessibility</h2>
+
+      <p>
+        Some people prefer less movement on the screen.
+        CSS can respect this preference.
+      </p>
+
+      <details class="code-details">
+        <summary>Show CSS Code - Reduced Motion</summary>
+
+        <pre><code>@media (prefers-reduced-motion: reduce) {
+  .demo-card,
+  .fill-card,
+  .moving-box,
+  .skeleton,
+  .loaded-content {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .demo-card,
+  .fill-card {
+    opacity: 1 !important;
+  }
+}</code></pre>
+      </details>
+
+      <p class="hint">
+        On Mac, you can enable Reduce Motion in
+        System Settings → Accessibility → Display.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>WDD 331R | Unit 6 Animation Choreography Demo</p>
+  </footer>
+</body>
+</html>
