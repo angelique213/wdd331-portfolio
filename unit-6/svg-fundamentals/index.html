@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVG Fundamentals and viewBox | WDD 331R</title>
+  <link rel="stylesheet" href="svg-fundamentals.css">
+  <script src="svg-fundamentals.js" defer></script>
+</head>
+
+<body>
+  <header class="page-header">
+    <p class="eyebrow">WDD 331R | Unit 6</p>
+    <h1>SVG Fundamentals and viewBox</h1>
+    <p>
+      Learn how SVG coordinates, shapes, paths, groups,
+      and viewBox work by building a simple house icon.
+    </p>
+  </header>
+
+  <main>
+    <!-- Section 1: Original house icon -->
+    <section class="demo-section">
+      <h2>1. My Hand-Coded House Icon</h2>
+      <p>
+        I created this house using rectangles, a path,
+        and a circle. All the shapes are inside a group
+        that shares the same styles.
+      </p>
+
+      <div class="demo-box">
+        <svg
+          class="house-icon"
+          viewBox="0 0 100 100"
+          role="img"
+          aria-label="Hand-coded house icon"
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linejoin="round"
+          >
+            <!-- Walls -->
+            <rect x="25" y="45" width="50" height="40" rx="2" />
+
+            <!-- Roof -->
+            <path d="M 20 45 L 50 15 L 80 45 Z" />
+
+            <!-- Door -->
+            <rect x="43" y="62" width="14" height="23" />
+
+            <!-- Doorknob -->
+            <circle
+              cx="54"
+              cy="75"
+              r="1.5"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 2: viewBox scaling -->
+    <section class="demo-section">
+      <h2>2. Same viewBox, Different Sizes</h2>
+      <p>
+        Both houses use viewBox="0 0 100 100".
+        Only their displayed sizes are different.
+        The browser scales the shapes automatically.
+      </p>
+
+      <div class="size-examples">
+        <div class="example-card">
+          <h3>Small House</h3>
+
+          <svg
+            class="house-small"
+            viewBox="0 0 100 100"
+            role="img"
+            aria-label="Small house icon"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <rect x="25" y="45" width="50" height="40" rx="2" />
+              <path d="M 20 45 L 50 15 L 80 45 Z" />
+              <rect x="43" y="62" width="14" height="23" />
+              <circle
+                cx="54"
+                cy="75"
+                r="1.5"
+                fill="currentColor"
+                stroke="none"
+              />
+            </g>
+          </svg>
+
+          <p>120 × 120 pixels</p>
+        </div>
+
+        <div class="example-card">
+          <h3>Large House</h3>
+
+          <svg
+            class="house-large"
+            viewBox="0 0 100 100"
+            role="img"
+            aria-label="Large house icon"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <rect x="25" y="45" width="50" height="40" rx="2" />
+              <path d="M 20 45 L 50 15 L 80 45 Z" />
+              <rect x="43" y="62" width="14" height="23" />
+              <circle
+                cx="54"
+                cy="75"
+                r="1.5"
+                fill="currentColor"
+                stroke="none"
+              />
+            </g>
+          </svg>
+
+          <p>240 × 240 pixels</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Path commands -->
+    <section class="demo-section">
+      <h2>3. Understanding Path Commands</h2>
+      <p>
+        The roof uses three SVG path commands:
+        M (move), L (line), and Z (close).
+      </p>
+
+      <div class="demo-box">
+        <svg
+          class="roof-icon"
+          viewBox="0 0 100 100"
+          role="img"
+          aria-label="Triangle roof made with SVG path commands"
+        >
+          <path
+            d="M 20 60 L 50 20 L 80 60 Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <div class="code-example">
+        <code>M 20 60 L 50 20 L 80 60 Z</code>
+      </div>
+
+      <ul>
+        <li><strong>M 20 60:</strong> Move the pen to (20, 60).</li>
+        <li><strong>L 50 20:</strong> Draw a line to (50, 20).</li>
+        <li><strong>L 80 60:</strong> Draw another line to (80, 60).</li>
+        <li><strong>Z:</strong> Close the shape.</li>
+      </ul>
+    </section>
+
+    <!-- Section 4: Groups and transforms -->
+    <section class="demo-section">
+      <h2>4. Groups and Transforms</h2>
+      <p>
+        A group can move multiple shapes together.
+        If a transform is placed on only one shape,
+        only that shape moves.
+      </p>
+
+      <div class="size-examples">
+        <div class="example-card">
+          <h3>Move Entire Group</h3>
+
+          <svg
+            class="transform-icon"
+            viewBox="0 0 120 100"
+            role="img"
+            aria-label="Entire house moved to the right"
+          >
+            <g
+              transform="translate(10, 0)"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <rect x="25" y="45" width="50" height="40" rx="2" />
+              <path d="M 20 45 L 50 15 L 80 45 Z" />
+              <rect x="43" y="62" width="14" height="23" />
+            </g>
+          </svg>
+
+          <p>The entire house moves 10 units right.</p>
+        </div>
+
+        <div class="example-card">
+          <h3>Move Only the Roof</h3>
+
+          <svg
+            class="transform-icon"
+            viewBox="0 0 120 100"
+            role="img"
+            aria-label="Only the roof moved to the right"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <rect x="25" y="45" width="50" height="40" rx="2" />
+
+              <path
+                d="M 20 45 L 50 15 L 80 45 Z"
+                transform="translate(10, 0)"
+              />
+
+              <rect x="43" y="62" width="14" height="23" />
+            </g>
+          </svg>
+
+          <p>Only the roof moves 10 units right.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: currentColor -->
+    <section class="demo-section">
+      <h2>5. Using currentColor</h2>
+      <p>
+        currentColor lets SVG shapes inherit their color
+        from a parent element. The SVG code stays the same.
+      </p>
+
+      <div class="size-examples">
+        <div class="example-card blue-house">
+          <h3>Blue House</h3>
+
+          <svg
+            class="color-icon"
+            viewBox="0 0 100 100"
+            role="img"
+            aria-label="Blue house icon"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <rect x="25" y="45" width="50" height="40" />
+              <path d="M 20 45 L 50 15 L 80 45 Z" />
+              <rect x="43" y="62" width="14" height="23" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="example-card pink-house">
+          <h3>Pink House</h3>
+
+          <svg
+            class="color-icon"
+            viewBox="0 0 100 100"
+            role="img"
+            aria-label="Pink house icon"
+          >
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linejoin="round"
+            >
+              <rect x="25" y="45" width="50" height="40" />
+              <path d="M 20 45 L 50 15 L 80 45 Z" />
+              <rect x="43" y="62" width="14" height="23" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Interactive live demo -->
+    <section class="demo-section" id="live-demo">
+      <h2>6. Live Icon Demo</h2>
+      <p>
+        Build a house icon one shape at a time.
+        Select a step to see its SVG code, or type directly
+        in the editor to update the preview.
+      </p>
+
+      <div class="live-demo">
+        <div class="live-controls">
+          <h3>Show Layer</h3>
+
+          <div class="step-buttons" role="group" aria-label="House building steps">
+            <button type="button" data-step="0">
+              Empty SVG
+            </button>
+
+            <button type="button" data-step="1">
+              Walls
+            </button>
+
+            <button type="button" data-step="2">
+              Roof
+            </button>
+
+            <button type="button" data-step="3">
+              Door
+            </button>
+
+            <button type="button" data-step="4">
+              Doorknob
+            </button>
+
+            <button type="button" data-step="5">
+              All Layers
+            </button>
+          </div>
+        </div>
+
+        <div class="live-workspace">
+          <div class="live-preview">
+            <h3>SVG Preview</h3>
+
+            <iframe
+              id="svg-preview"
+              title="Live SVG house preview"
+              sandbox=""
+            ></iframe>
+          </div>
+
+          <div class="live-code">
+            <label for="svg-editor">SVG Code Editor</label>
+
+            <textarea
+              id="svg-editor"
+              spellcheck="false"
+              aria-describedby="editor-help"
+            ></textarea>
+
+            <p id="editor-help">
+              You can edit the SVG code directly.
+              The preview updates automatically.
+            </p>
+          </div>
+        </div>
+
+        <div class="step-explanation" aria-live="polite">
+          <h3 id="step-title">Empty SVG</h3>
+          <p id="step-description">
+            Start with an empty SVG element.
+          </p>
+        </div>
+
+        <button type="button" id="reset-demo" class="reset-button">
+          Reset Demo
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>WDD 331R Advanced CSS | SVG Fundamentals Demo</p>
+    <a href="../../index.html">Back to Portfolio</a>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 # WDD 331R Portfolio
 
 **Student:** Angelique Legaspi  
@@ -21,6 +20,7 @@ This repository is my portfolio for WDD 331R: Advanced CSS. Each week, I add new
 - [Unit 4 - Sticky Positioning](unit-4/advanced/sticky-demo.html)
 - Unit 5 - Typography Tokens and Web Fonts (Portfolio Update)
 - [Unit 6 - Meaningful Motion](unit-6/motion/index.html)
+- [Unit 6 - Accessible SVG Icon System](resume.html)
 - [Resume](resume.html)
 - [Contact Form](contact.html)
 
@@ -42,6 +42,7 @@ css/
 │   ├── cards.css
 │   ├── contact.css
 │   ├── effects.css
+│   ├── icons.css
 │   ├── resume.css
 │   └── theme-toggle.css
 ├── utilities/
@@ -216,6 +217,64 @@ I tested this in Chrome DevTools using the Rendering panel. When I selected `pre
 
 This assignment helped me understand that animations should have a purpose and should not make a website harder to use.
 
+## Unit 6 - Accessible SVG Icon System
+
+For this assignment, I improved my existing Resume page by adding five reusable SVG icons from Lucide. I used the `<symbol>` and `<use>` workflow instead of creating a new page.
+
+The icons are located in `resume.html`, and the shared icon styles are in `css/components/icons.css`.
+
+### SVG Sprite
+
+I created a hidden SVG sprite at the beginning of the `<body>` element. Each icon has its own `<symbol>` with a descriptive ID and `viewBox="0 0 24 24"`.
+
+I added five icons:
+
+- Arrow Left for the Back to Portfolio link.
+- Printer for the Print Resume button.
+- Graduation Cap for the Education heading.
+- GitHub for my GitHub profile link.
+- LinkedIn for my LinkedIn profile link.
+
+Each visible icon uses a wrapper `<svg>` with `<use>` to reference its symbol.
+
+### Icon Styling
+
+I created `css/components/icons.css` and imported it through `css/main.css` in the components layer.
+
+The `.icon` class controls the size, alignment, and shrinking behavior of the icons.
+
+I used `stroke="currentColor"` so the icons inherit the text color of their parent elements. This helps the icons match my existing design and respond to light and dark themes.
+
+### Accessibility
+
+I used two accessibility patterns.
+
+For decorative icons beside visible text, I added `aria-hidden="true"` and `focusable="false"` to the SVG. The Back to Portfolio, Print Resume, and Education icons use this pattern.
+
+For my GitHub and LinkedIn icon-only links, I added an `aria-label` to each link. The SVG icons are hidden from screen readers because the link labels already explain their purpose.
+
+I kept the original GitHub and LinkedIn URLs so they still appear when printing the resume.
+
+### Testing
+
+I tested the SVG icons in Chrome using Live Server.
+
+I checked that all five icons appeared correctly and used the expected sizes and colors.
+
+I also tested light and dark themes using Chrome DevTools. My portfolio uses a `data-theme` attribute, so I changed it from `light` to `dark` to check the dark theme.
+
+The icons remained visible in both themes.
+
+For accessibility, I inspected the GitHub link in Chrome DevTools. The Accessibility panel showed:
+
+- Name: GitHub profile
+- Role: link
+- Focusable: true
+
+This confirmed that the GitHub icon-only link has an accessible name and can receive keyboard focus.
+
+This assignment helped me understand how SVG sprites make icons reusable and how accessibility attributes help people using screen readers.
+
 ## Testing
 
 I tested the resume and contact pages in my local development environment.
@@ -227,6 +286,8 @@ For the contact form, I checked the layout, input fields, labels, checkbox, and 
 For the Unit 6 Activity Dashboard, I tested the hover effects on the navigation links, buttons, and cards. I also checked the Live badge animation and the staggered card entrance.
 
 I used Chrome DevTools to test reduced-motion support and confirmed that the animations stop when reduced motion is enabled.
+
+For the Accessible SVG Icon System, I checked the five icons on the Resume page, tested their appearance in light and dark mode, and verified the GitHub link's accessible name in DevTools.
 
 The resume, contact page, and Activity Dashboard are linked from my portfolio homepage.
 
@@ -247,5 +308,10 @@ The resume, contact page, and Activity Dashboard are linked from my portfolio ho
 - Custom Cubic-Bezier Easing
 - CSS Animation Delays
 - Prefers-Reduced-Motion
+- SVG Sprites
+- Lucide Icons
+- SVG `<symbol>` and `<use>`
+- ARIA Accessibility Attributes
+- `currentColor`
 - Lightning CSS
 - Git and GitHub
