@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Credits | BYU-Idaho Student Homepage Project</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="home.css">
+  <script>
+    // Reuse the homepage preference. CSS follows the system theme by default.
+    try {
+      const savedTheme = localStorage.getItem("byui-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // The page also works when local storage is unavailable.
+    }
+  </script>
+</head>
+<body>
+  <main class="credits-page">
+    <a class="credits-page__back" href="index.html">Back to Home</a>
+    <h1>Photo Credits</h1>
+    <p>Image sources and photographer credits for the unofficial WDD 331R BYU-Idaho homepage.</p>
+    <p>The homepage crops photos to fit and uses dark overlays on the hero and Find Your Fun cards. Reuse permission needs verification for the current homepage photos.</p>
+
+    <div class="credits-page__groups">
+      <section aria-labelledby="hero-credits">
+        <h2 id="hero-credits">Hero Slideshow</h2>
+        <ul>
+          <li><strong>b1.jpg</strong> · Campus Halloween event<br>
+            Ericka Sanders, BYU-Idaho · <a href="https://brightspotcdn.byui.edu/69/1c/5d919a294c89b51cb65baad75705/191031-spooktacular-141.jpg">BYU-Idaho image</a></li>
+          <li><strong>b2.jpg</strong> · Campus and stadium aerial<br>
+            Photographer needs verification · <a href="https://451.imgix.net/byui/public/files/5mewaFGDnfwRATh1tR2x/210514_Campus-DroneAerial_13.jpg?auto=format%2Ccompress">Campus aerial download</a></li>
+          <li><strong>b3.jpg</strong> · Campus courtyard<br>
+            Photographer needs verification · <a href="https://media.licdn.com/dms/image/v2/C561BAQGCLqbRi0RiqQ/company-background_10000/company-background_10000/0/1644265757767/byui_online_student_employment_cover?e=2147483647&amp;v=beta&amp;t=vKvWZ6cutZroY0qCHt_P0r9vJUJ8ilB7YJP962KFS40">LinkedIn download</a></li>
+          <li><strong>b4.jpg</strong> · BYUI monument<br>
+            BYU-Idaho credit, individual photographer needs verification · <a href="https://www.deseret.com/education/2024/12/11/byu-idaho-unveils-new-big-blue-block-letter-byui-monument-on-campus/">Deseret News</a></li>
+          <li><strong>b6.jpg</strong> · Students walking on campus<br>
+            Nii Gogoe, BYU-Idaho · <a href="https://brightspotcdn.byui.edu/dims4/default/c690acb/2147483647/strip/false/crop/7000x4739+0+0/resize/1486x1006!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F1b%2Fb2%2Fb098f0c14004adc8ae6a956fdbe6%2F260210-devo-feb10-066-ng-1.jpg">BYU-Idaho image</a></li>
+          <li><strong>b9.jpg</strong> · Campus and Rexburg skyline<br>
+            Photographer needs verification · <a href="https://web.byui.edu/policylibrary/assets/images/home.jpg">BYU-Idaho Policy Library image</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="discipleship-credits">
+        <h2 id="discipleship-credits">Develop Discipleship</h2>
+        <ul>
+          <li><strong>d1.jpg</strong> · Speakers at a pulpit<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/f690673/2147483647/strip/true/crop/800x533+0+0/resize/800x533!/format/jpg/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F87%2F31%2F09e413de4a719a3e210368714bff%2Fvxkgsbmtqfckpldgtlcf5odka4.jpeg">BYU-Idaho image</a></li>
+          <li><strong>d2.jpg</strong> · Devotional audience<br>
+            Hans Koepsell, BYU-Idaho · <a href="https://brightspotcdn.byui.edu/dims4/default/78e689c/2147483647/strip/false/crop/6788x3818+106+0/resize/1200x675!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fdc%2Fe5%2F8ab088ca4cc58276b412113e38b4%2F260915-meredithdevo-hk-171.jpg">BYU-Idaho image</a></li>
+          <li><strong>d3.jpg</strong> · Speakers seated onstage<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/2deb937/2147483647/strip/true/crop/6311x4207+0+0/resize/800x533!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F0d%2Fec%2F8de80a1e430696a44b338c989f92%2F261008-elder-sister-bednar-112.jpg">BYU-Idaho image</a></li>
+          <li><strong>d4.jpg</strong> · Students walking on campus<br>
+            Photographer needs verification · <a href="https://newsroom.churchofjesuschrist.org/media/960x540/byu-idaho-disciple-leader-10.jpg">Church Newsroom image</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="education-credits">
+        <h2 id="education-credits">Education Designed to Take You Further</h2>
+        <ul>
+          <li><strong>A1.jpg</strong> · Classroom presentation<br>
+            Photographer needs verification · <a href="https://byuiscroll.org/wp-content/uploads/2026/05/IMG_4214-Large.jpeg">BYU-Idaho Scroll image</a></li>
+          <li><strong>A2.jpg</strong> · Chemistry lab<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/5797c8f/2147483647/strip/true/crop/5000x2813+0+263/resize/800x450!/quality/90/?url=http%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F5e%2F14%2Ff9d5981c4e2eb280461c16f2a8e9%2F191002-chemistryclass-201.jpg">BYU-Idaho image</a></li>
+          <li><strong>A3.jpg</strong> · Metal lathe workshop<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/a76dc6b/2147483647/strip/true/crop/1640x1160+0+0/resize/820x580!/quality/90/?url=http%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fb5%2Fa4%2F12f4de23476eacc6e96e0497e4cd%2Fbrightspotcdn.byui-3.jpeg">BYU-Idaho image</a></li>
+          <li><strong>A4.jpg</strong> · Biology lab<br>
+            Leah Holding, BYU-Idaho · <a href="https://brightspotcdn.byui.edu/dims4/default/1442772/2147483647/strip/false/crop/7000x3938+0+365/resize/1200x675!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F8b%2F69%2F2802f368486c8b8ea00f61f97b52%2Fbiology-140.jpg">BYU-Idaho image</a></li>
+          <li><strong>A5.jpg</strong> · Nursing practice<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/4414fc6/2147483647/strip/true/crop/7876x4430+0+410/resize/800x450!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F46%2Ff6%2F1b43881943b8b43272b2ff89f3ea%2F230210-nursinglab-22.jpg">BYU-Idaho image</a></li>
+          <li><strong>A6.jpg</strong> · Whiteboard equations<br>
+            Photographer needs verification · <a href="https://i.ytimg.com/vi/NqsO9ep3Ejo/maxresdefault.jpg">YouTube thumbnail</a></li>
+          <li><strong>A7.jpg</strong> · Students working together<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/0d3c37b/2147483647/strip/true/crop/6598x4667+0+0/resize/820x580!/quality/90/?url=http%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2Fd3%2F07%2F7fa341c24b4bb79722b8c351b9ce%2F210506-readingcenter-42.jpg">BYU-Idaho image</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="student-life-credits">
+        <h2 id="student-life-credits">Find Your Fun</h2>
+        <ul>
+          <li><strong>f1.jpg</strong> · Kayaking<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/0bc2a17/2147483647/strip/true/crop/6000x4000+0+0/resize/768x512!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F6d%2Fc4%2Fae7997054900823a214c6904479a%2F230825-kayaking-304-1.jpg">BYU-Idaho image</a></li>
+          <li><strong>f2.jpg</strong> · Group Cycling<br>
+            Photographer needs verification · <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBKmqKpE9goDsABjAqq5Al1WyvFBIXShkDgZgMK6zx8ERF0wE5aXb0ZeA&amp;s=10">Google Images thumbnail</a> · Original source needs verification</li>
+          <li><strong>f3.jpg</strong> · I-Night Dance<br>
+            Lauren Bushman, BYU-Idaho · <a href="https://brightspotcdn.byui.edu/a0/24/1daf84b54ff9b26d04dfd5c0bc2b/230909-inight-371.jpg">BYU-Idaho image</a></li>
+          <li><strong>f4.jpg</strong> · Bowling<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/0b12e7e/2147483647/strip/true/crop/5000x2848+0+0/resize/800x456!/quality/90/?url=http%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F27%2F6d%2Fd54ac18e4326bd53f74d52623f9f%2F180910-bowlingalley-25.jpg">BYU-Idaho image</a></li>
+          <li><strong>f5.jpg</strong> · I-Night Games<br>
+            Natalia Lopez, BYU-Idaho · <a href="https://brightspotcdn.byui.edu/7f/bd/78225258425b8ea8398774a21615/230106-inight-063.jpg">BYU-Idaho image</a></li>
+          <li><strong>f6.jpg</strong> · Musical Theater<br>
+            Photographer needs verification · <a href="https://brightspotcdn.byui.edu/dims4/default/2d12d3b/2147483647/strip/true/crop/6000x4000+0+0/resize/870x580!/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F3d%2F30%2F5976005c4ca4ae9298a515866e96%2F241019-josephdreamcoat-1928.jpg">BYU-Idaho image</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="news-credits">
+        <h2 id="news-credits">News at BYU-Idaho</h2>
+        <p>The featured Rascal Flatts story displays a photograph. The other two cards are text only. Photographer credit and reuse permission for the featured photo still need verification.</p>
+        <ul>
+          <li><strong>news-rascal-flatts.jpg</strong> · Rascal Flatts performance<br>
+            <a href="https://brightspotcdn.byui.edu/dims4/default/1cd5050/2147483647/strip/true/crop/7510x5009%2B0%2B0/resize/800x534%21/quality/90/?url=https%3A%2F%2Fbyu-idaho-brightspot-production-us-east-2.s3.us-east-2.amazonaws.com%2F04%2F0f%2F72d5af694a6d96b2023ce4b7229b%2Fmoline-35.jpg">Related photograph from the official article</a> · Local file provenance needs verification</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="journey-credits">
+        <h2 id="journey-credits">Your Journey Starts Here</h2>
+        <ul>
+          <li><strong>Byui.jpg</strong> · Campus aerial<br>
+            Same image as <strong>b9.jpg</strong> in the hero · <a href="https://web.byui.edu/policylibrary/assets/images/home.jpg">BYU-Idaho Policy Library image</a> · Photographer and reuse permission need verification.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="archived-credits">
+        <h2 id="archived-credits">Previously Featured in the Hero</h2>
+        <ul>
+          <li><strong>byui-campus-gardens.jpg</strong> · BYU-Idaho gardens<br>
+            Ken Lund · <a href="https://commons.wikimedia.org/wiki/File:Gardens,_BYU-Idaho,_Rexburg,_Idaho_(1133464740).jpg">Wikimedia Commons source</a>
+            · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
