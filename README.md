@@ -21,6 +21,7 @@ This repository is my portfolio for WDD 331R: Advanced CSS. Each week, I add new
 - Unit 5 - Typography Tokens and Web Fonts (Portfolio Update)
 - [Unit 6 - Meaningful Motion](unit-6/motion/index.html)
 - [Unit 6 - Accessible SVG Icon System](resume.html)
+- [Unit 7 - Unofficial BYU-Idaho Homepage](unit-7/reimagined-home/)
 - [Resume](resume.html)
 - [Contact Form](contact.html)
 
